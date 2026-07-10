@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Ambiente
+.venv/
+venv/
+.env
+
+# Dados (não versionar datasets)
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+
+# Artefatos de modelo (gerados)
+models/*.joblib
+models/*.keras
+models/*.json
+!models/.gitkeep
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Sistema
+.DS_Store
