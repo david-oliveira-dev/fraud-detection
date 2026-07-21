@@ -9,6 +9,16 @@ sem vazamento temporal) e em decisão de negócio (o que fazer com cada alerta).
 
 ![CI](https://github.com/david-oliveira-dev/fraud-detection/actions/workflows/ci.yml/badge.svg)
 
+> ⚠️ **Sobre os dados.** Este projeto roda sobre **dados sintéticos**, gerados por
+> [`src/data/generate_synthetic.py`](src/data/generate_synthetic.py). A escolha é
+> deliberada: o objetivo aqui é a **engenharia ponta a ponta** — pipeline, avaliação
+> sem vazamento temporal, serviço, camada de alertas e monitoramento — e não a
+> descoberta de um sinal novo. Como o gerador planta os padrões que os modelos
+> recuperam, **as métricas abaixo não são comparáveis a benchmarks de dado real**
+> (o ROC-AUC de 1.000 do XGBoost é justamente esse efeito). Leia-as como validação
+> de que o pipeline funciona de ponta a ponta, não como desempenho esperado em
+> produção.
+
 ## Contexto de negócio
 Fraude em pagamentos é um problema de **classe rara e cara**: menos de 1% das
 transações é fraude, mas cada uma não capturada vira perda direta — e cada alerta
