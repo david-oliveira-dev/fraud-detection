@@ -60,6 +60,17 @@ em **holdout temporal** (últimos 20 dias como teste — treino sempre anterior 
 teste, sem vazamento de futuro). Métrica principal: **PR-AUC** (average precision),
 a mais honesta sob forte desbalanceamento.
 
+![Comparação entre os detectores](reports/figures/comparacao_detectores.png)
+
+![Curva precisão–recall e distribuição de scores](reports/figures/curva_pr_e_scores.png)
+
+> Os dois gráficos acima **tornam visível a limitação declarada no topo**: a curva
+> precisão–recall encosta no canto ideal e a distribuição de scores separa as
+> classes quase sem sobreposição. Em dado real de fraude isso **não acontece** —
+> as distribuições se cruzam, e é nessa faixa de sobreposição que mora a decisão
+> difícil. Aqui o gerador plantou os padrões que os modelos recuperam. O valor do
+> projeto está no pipeline e nas escolhas de avaliação, não neste número.
+
 | Modelo | PR-AUC | ROC-AUC | Recall | Precisão | F1 |
 |---|---|---|---|---|---|
 | **XGBoost** ✅ | **0.996** | 1.000 | 0.921 | 1.000 | **0.959** |
